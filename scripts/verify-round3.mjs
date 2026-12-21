@@ -1,5 +1,6 @@
 // Read-only checks for the published beta and a local, synthetic member view.
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { parseHTML } from 'linkedom';
 import preview from '../webflow/round3/preview.cjs';
@@ -45,9 +46,36 @@ if (process.argv.includes('--live')) {
     const response=await fetch(site+url);
     assert.equal(response.status,200);
     if(url!=='/blog') {
-      const html=await response.text();
-      assert.match(html,/blbdbetapasswordloader/i);
-      assert.match(html,/blbdbetasocialloader/i);
+      const auth=documentOf(await response.text());
+      const form=auth.querySelector('form[data-wf-user-form-type]');
+      assert.equal(form?.dataset.wfUserFormType,url==='/log-in'?'login':'signup');
+      for(const [id,file,controller] of [
+        ['blbdbetapasswordloader','password-bootstrap','blbd-auth.js'],
+        ['blbdbetasocialloader','social-bootstrap','blbd-social.js'],
+        ['blbdbetaauthlayout','auth-layout',null],
+      ]) {
+        const scripts=[...auth.querySelectorAll('script[src]')].filter(s=>s.src.toLowerCase().includes(id));
+        assert.equal(scripts.length,1,url+' '+id);
+        const src=new URL(scripts[0].src);
+        assert.equal(src.origin,'https://cdn.prod.website-files.com');
+        const loader=await fetch(src);
+        assert.ok(loader.ok,id+' HTTP '+loader.status);
+        const source=await loader.text();
+        const expected=readFileSync(new URL('../webflow/portal-migration/'+file+'.js',import.meta.url),'utf8');
+        assert.equal(source.replaceAll('\r\n','\n').trim(),expected.replaceAll('\r\n','\n').trim());
+        if(!controller) {
+          assert.ok(auth.head.contains(scripts[0]));
+          assert.equal((await fetch(portal+'/round3/auth.css')).status,200);
+          continue;
+        }
+        const target=source.match(/script\.src = '([^']+)'/)?.[1];
+        assert.equal(target,portal+'/'+controller);
+        const script=await fetch(target,{headers:{Origin:site},redirect:'error'});
+        assert.equal(script.status,200,controller);
+        assert.ok(['*',site].includes(script.headers.get('access-control-allow-origin')));
+        const hash=createHash('sha256').update(new Uint8Array(await script.arrayBuffer())).digest('base64');
+        assert.ok(source.includes("script.integrity = 'sha256-"+hash+"'"),controller+' integrity');
+      }
     }
   }
   for(const path of ['/members/dashboard','/admin/newsletter','/admin/portal','/admin/accounts']) {

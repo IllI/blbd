@@ -115,7 +115,7 @@ vm.runInNewContext(bootstrap, { location: { origin: 'https://blbd.webflow.io' },
 assert.equal(loaded.length, 1);
 assert.equal(loaded[0].crossOrigin, 'anonymous');
 assert.equal(loaded[0].integrity, 'sha256-' + createHash('sha256').update(controller.replaceAll('\r\n', '\n')).digest('base64'));
-assert.equal(new URL(loaded[0].src).hostname, 'blbd-2y5wswke8-illi1s-projects.vercel.app');
+assert.equal(loaded[0].src, 'https://blbd-git-feat-admin-portal-illi1s-projects.vercel.app/blbd-social.js');
 
 // Existing beta portal auth pages expose the same providers using their own
 // current Button component, without changing production's optional providers.

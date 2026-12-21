@@ -1,5 +1,14 @@
 # Native email/password auth — beta only
 
+**Round 3 repair, December 2026.** The original 0.1.0 loaders below refer to
+removed deployments. Use the stable beta branch URL in both bootstrap files.
+Register `auth-layout.js` in the head and the password and social loaders in
+the footer of the two auth pages only. The header scopes `round3/auth.css`
+and blocks the retired User Accounts submission while the controller is absent.
+Keep the script integrity pins in sync with the LF-normalized public files.
+Run both auth tests before release and `node scripts/verify-round3.mjs --live`
+after publication to check the published loaders, HTTP status, CORS and hashes.
+
 **Context update (2026-10-29):** the member/admin portal stays on Vercel.
 This document records the existing beta Webflow auth entry integration, which
 must be preserved; it does not authorize a new portal migration or publish.

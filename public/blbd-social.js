@@ -43,11 +43,11 @@
   fetch(app + '/api/auth/providers', { credentials: 'omit' }).then(function (r) {
     if (!r.ok) throw new Error('Provider check failed'); return r.json();
   }).then(function (data) {
-    var missing = [];
+    var anyReady = false;
     buttons.forEach(function (button) {
       var provider = button.getAttribute('data-blbd-social-provider'), ready = data.providers && data.providers[provider] === true;
-      state(button, ready); if (!ready) missing.push(provider === 'google' ? 'Google' : 'Yahoo');
+      state(button, ready); if (ready) anyReady = true;
     });
-    status.textContent = missing.length ? missing.join(' and ') + ' sign-in still needs beta provider setup. Email/password remains available in the beta portal.' : 'Choose Google or Yahoo, or continue with your email and password.';
-  }).catch(function () { status.textContent = 'Unable to check social sign-in setup. Please refresh or use email and password in the beta portal.'; });
+    status.textContent = anyReady ? '' : 'Social sign-in is unavailable. Please use your email and password.';
+  }).catch(function () { status.textContent = 'Social sign-in is unavailable. Please use your email and password.'; });
 })();

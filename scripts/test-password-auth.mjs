@@ -116,5 +116,6 @@ for (const pathname of ['/log-in', '/sign-up', '/author']) {
   assert.equal(scripts.length, pathname === '/author' ? 0 : 1); loaded.push(...scripts);
 }
 assert.equal(loaded[0].crossOrigin, 'anonymous');
+assert.equal(loaded[0].src, portal + '/blbd-auth.js');
 assert.equal(loaded[0].integrity, 'sha256-' + createHash('sha256').update(controller.replaceAll('\r\n', '\n')).digest('base64'));
 console.log('Password auth checks passed: isolated beta, exact Origin/host, bounded POST, safe redirects, validation, consent, errors, native forms, idempotency and submit behavior');

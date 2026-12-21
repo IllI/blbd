@@ -1,5 +1,9 @@
 # Beta Google / Yahoo sign-in
 
+**Round 3 repair, December 2026.** The old deployment URL below has expired.
+Use the stable beta branch and the integrity hash in `social-bootstrap.js`.
+See [the auth release checks](PASSWORD-AUTH.md) before updating either script.
+
 **Context update (2026-10-29):** the member/admin portal stays on Vercel.
 This document records existing beta Webflow auth controls and outstanding
 provider setup. Preserve deployed loaders; historical publish approvals here

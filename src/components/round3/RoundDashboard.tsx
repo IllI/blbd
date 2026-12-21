@@ -12,7 +12,7 @@ import { PAID_TIERS, tierConfig } from '@/lib/tiers';
 import type { Goal, GoalCategory, Profile } from '@/lib/types';
 import type { WebflowPost } from '@/lib/webflow';
 import '../../../public/round3/theme.css';
-import './dashboard.css';
+import '../../../public/round3/dashboard.css';
 
 type Member = Pick<Profile, 'id' | 'display_name' | 'avatar_url' | 'bio' | 'created_at' |
   'is_public' | 'show_goals_publicly' | 'membership_tier' | 'is_admin'>;

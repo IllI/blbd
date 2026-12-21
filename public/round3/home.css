@@ -11,7 +11,11 @@
 .r-frame{position:relative;margin-top:64px}
 .r-frame .r-photo{aspect-ratio:624/420;box-shadow:-16px 16px var(--lime)}
 .r-night .r-frame{margin:0 0 72px}
-.r-night .r-frame .r-photo{box-shadow:16px -16px var(--iris)}
+.r-frame .r-photo{object-position:50% 40%}
+.r-night .r-frame .r-photo{box-shadow:16px -16px var(--iris);object-position:50% 12%}
+.r-story .r-photo{object-position:50% 30%}
+.r-benefits article:last-child .r-photo{object-position:50% 60%}
+.r-hero .r-half.r-night h2{font-size:min(9.167vw,132px);line-height:.88;margin:24px 0 28px}
 .r-stamp,.r-seal{position:absolute;display:grid;place-content:center;text-align:center;border-radius:50%;text-transform:uppercase;font-weight:800}
 .r-stamp{bottom:-52px;left:-30px;width:128px;aspect-ratio:1;font-size:13px;letter-spacing:.05em;line-height:1.15;transform:rotate(-12deg)}
 .r-night .r-stamp{left:auto;right:-28px;bottom:-44px;width:120px;transform:rotate(10deg)}
@@ -88,7 +92,8 @@
   .r-home .r-hero .r-half{padding:28px 20px 80px}
   .r-home .r-hero .r-night{padding:52px 20px 64px}
   .r-hero .r-intro{min-height:0}
-  .r-home .r-hero :is(h1,h2){font-size:min(26.66vw,104px);line-height:.86;margin:18px 0 24px}
+  .r-home .r-hero :is(h1,h2),.r-hero .r-half.r-night h2{font-size:min(26.66vw,104px);line-height:.86;margin:18px 0 24px}
+  .r-frame .r-photo{object-position:50% 38%}
   .r-hero p{font-size:18px;margin-bottom:24px}
   .r-hero .r-row{flex-wrap:wrap;gap:16px}
   .r-hero .r-pill{padding:16px 24px;min-height:54px}

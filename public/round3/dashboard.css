@@ -7,12 +7,12 @@
 .r-dashboard .r-tag,.r-goal time{display:inline-block;padding:7px 14px;border-radius:99px;font-size:12px;font-weight:800;line-height:1.2}
 .r-dashboard .r-yellow.r-tag{text-transform:uppercase;letter-spacing:.06em}
 .r-dashboard .r-actions{gap:16px}
-.r-dashboard .avatar{border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--ink);font-weight:800;overflow:hidden;flex:none}
+.r-dashboard :is(.avatar,.r-avatar){border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--ink);font-weight:800;overflow:hidden;flex:none}
 .r-account{position:relative}
 .r-account summary,.r-profile,.r-bio,.r-dashboard .r-switch,.r-info h3,.r-post{display:flex;align-items:center;gap:16px}
 .r-account summary{list-style:none;max-width:30vw}
 .r-account summary::-webkit-details-marker{display:none}
-.r-account .avatar{background:var(--paper)}
+.r-account :is(.avatar,.r-avatar){background:var(--paper)}
 .r-account nav{position:absolute;right:0;top:110%;padding:12px;min-width:190px;border-radius:16px;box-shadow:0 6px 28px #0003}
 .r-account nav :is(a,button){display:block;padding:12px}
 .r-failure{position:fixed;bottom:0;left:0;z-index:10;padding:20px;background:white}
@@ -34,7 +34,7 @@
 .r-lists header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:20px;gap:10px;font-size:15px}
 .r-lists .r-night header{flex-direction:row-reverse}
 .r-lists section>p{margin-top:18px;font-size:14px}
-.r-slot,.r-slot button,.r-ideas,.r-move{display:flex;align-items:center;gap:6px}
+.r-slot,.r-slot :is(button,.r-member-action),.r-ideas,.r-move{display:flex;align-items:center;gap:6px}
 .r-lists .r-slot{border-radius:18px;padding:4px 10px;margin-top:12px;min-height:52px;background:#eae6dc}
 .r-night .r-slot{background:var(--coal)}
 .r-slot .r-index{font-size:12px;min-width:26px;text-align:center}
@@ -50,10 +50,12 @@
 .r-goal strong{font-size:20px}
 .r-goal small{grid-column:1/-1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .r-lists .r-empty{min-height:74px;border:2px dashed #8886;background:none;padding-right:20px}
-.r-empty button{font-weight:600;font-size:18px;flex:1;text-align:left;min-height:52px}
+.r-empty :is(button,.r-member-action){font-weight:600;font-size:18px;flex:1;text-align:left;min-height:52px}
 .r-empty .r-text{font-size:14px}
 .r-ideas{margin:12px 0;gap:8px;flex-wrap:wrap;padding-left:10px;color:var(--mist);font-size:14px}
-.r-ideas button{font-weight:800;padding:11px 16px;border-radius:99px}
+.r-ideas :is(button,.r-member-action){font-weight:800;padding:11px 16px;border-radius:99px}
+.r-member-template .r-avatar-large{width:64px;height:64px}
+.r-member-template .r-avatar-small{width:46px;height:46px}
 .r-dashboard .r-banner{gap:24px;font-size:24px;padding-block:28px;letter-spacing:-.02em}
 .r-dashboard .r-banner a{font-size:16px;padding:14px 24px}
 .r-dashboard .r-info section{padding-block:72px 80px}
@@ -96,7 +98,7 @@
   .r-profile,.r-lists header{flex-wrap:wrap}
   .r-profile>a{width:100%}
   .r-slot img{margin-inline:6px}
-  .r-empty button{font-size:16px}
+  .r-empty :is(button,.r-member-action){font-size:16px}
   .r-goal{display:flex;flex-direction:column;align-items:flex-start}
   .r-goal small{max-width:100%}
   .r-options a{display:grid;grid-template-columns:1fr auto;align-items:center}
@@ -104,8 +106,8 @@
 }
 @media(max-width:767px){
   .r-dashboard .r-actions>b,.r-account summary>span:first-child{display:none}
-  .r-dashboard .r-hello{font-size:min(11.28vw,54px);padding:24px 20px;gap:16px;align-items:end}
-  .r-dashboard .r-hello span:first-child{max-width:4em;justify-self:end}
+  .r-dashboard .r-hello{font-size:min(10.65vw,54px);padding:24px 20px;gap:16px;align-items:end}
+  .r-dashboard .r-hello span:first-child{max-width:4.1em;justify-self:end;overflow-wrap:normal}
   .r-dashboard .r-progress{gap:16px;font-size:13px;padding-bottom:32px}
   .r-progress>div,.r-progress>div:last-child{flex-direction:column-reverse;align-items:end;gap:10px}
   .r-progress>div:last-child{align-items:flex-start}
@@ -119,7 +121,7 @@
   .r-goal strong{font-size:17px}
   .r-goal time{font-size:11px;padding:4px 8px}
   .r-ideas{padding:0}
-  .r-ideas button{font-size:13px;padding-inline:12px}
+  .r-ideas :is(button,.r-member-action){font-size:13px;padding-inline:12px}
   .r-empty .r-text{font-size:12px;max-width:80px}
   .r-dashboard .r-banner{gap:16px}
   .r-dashboard .r-info section{padding-block:48px 52px}

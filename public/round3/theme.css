@@ -17,6 +17,7 @@
 .r3 :is(h1,h2,h3,p,ul,ol,figure,form,label){margin:0;padding:0;font:inherit;color:inherit;letter-spacing:normal}
 .r3 :is(h1,h2,h3){font-weight:800;font-size:clamp(36px,3.89vw,56px);letter-spacing:-.04em;line-height:1}
 .r3 h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.08}
+.r3 :is(h1,h2,h3),.r3 .r-price{font-variation-settings:"opsz" 72,"wdth" 100}
 .r3 :is(ul,ol){list-style:none}
 .r3 :is(a,button,input,summary){font:inherit;letter-spacing:inherit;color:inherit;text-decoration:none}
 .r3 :is(button,summary){background:none;border:0;padding:0;cursor:pointer}

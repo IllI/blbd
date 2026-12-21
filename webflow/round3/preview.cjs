@@ -48,11 +48,12 @@ const server = http.createServer((req,res)=>{
   if (!['/','/dashboard','/export','/export/dashboard'].includes(file)) {res.writeHead(404);return res.end();}
   const dash = file.endsWith('/dashboard');
   res.setHeader('Content-Type','text/html; charset=utf-8');
-  const css = dash ? read('src/app/globals.css')+read('src/components/round3/dashboard.css') : read('public/round3/home.css');
+  const css = dash ? read('src/app/globals.css')+read('public/round3/dashboard.css') : read('public/round3/home.css');
   res.end(`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
     <title>BLBD · ${dash?'Dashboard':'Home'} · Round 3</title>
     <style>body{margin:0}</style><link rel="stylesheet" href="/round3/theme.css"><style>${css}</style>
     <body>${dash?dashboard():read('webflow/round3/home.html')}
     ${file.startsWith('/export')?'<script>'+read('webflow/round3/export.js')+'</script>':''}</body></html>`);
 });
-server.listen(4371,'127.0.0.1',()=>console.log('Home and dashboard previews at http://127.0.0.1:4371/ and /dashboard'));
+const port = Number(process.argv[2] || 4371);
+server.listen(port,'127.0.0.1',()=>console.log('Home and dashboard previews at http://127.0.0.1:' + port + '/ and /dashboard'));

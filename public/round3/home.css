@@ -38,6 +38,7 @@
 .r-points>:nth-child(4) .r-label:before,.r-story li:nth-child(4):before{background:var(--iris)}
 .r-points p{margin-top:10px;color:#e2dfd7;font-size:17px;line-height:1.5}
 .r-home .r-ten{position:relative;max-width:none;background:linear-gradient(90deg,var(--lime) 50%,var(--iris) 50%)}
+.r-home .r-story .r-half{min-height:min(75vw,1080px)}
 .r-home .r-ten .r-half{padding-bottom:80px;width:100%;max-width:720px;justify-self:end}
 .r-home .r-ten .r-half:nth-child(2){justify-self:start}
 .r-ten h2{max-width:480px;font-size:min(3.62vw,52px);letter-spacing:-.035em}
@@ -110,7 +111,10 @@
   .r-home .r-mission .r-night h2{font-size:min(9.74vw,38px);margin-bottom:20px}
   .r-mission .r-photo{aspect-ratio:350/230;margin-top:36px}
   .r-points{gap:26px;margin-top:40px}
-  .r-home .r-ten{background:var(--iris)}
+  .r-home .r-ten{display:grid;grid-template-columns:1fr;grid-template-rows:auto 0 auto;background:var(--iris)}
+  .r-ten .r-half:first-child{grid-row:1}
+  .r-ten .r-half:nth-child(2){grid-row:3}
+  .r-home .r-ten .r-seal{grid-row:2;grid-column:1;z-index:1}
   .r-home .r-ten .r-half{max-width:none;position:relative;padding-bottom:84px}
   .r-home .r-ten .r-purple{padding:84px 20px 60px}
   .r-ten h2{font-size:min(10.26vw,40px)}

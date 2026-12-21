@@ -28,12 +28,12 @@ function component(filename) {
   new Function('require','exports',code)(local,exports);
   return exports;
 }
-function dashboard() {
+function dashboard(profile = {}, fixtureGoals) {
   const {RoundDashboard} = component('src/components/round3/RoundDashboard.tsx');
   const member = {id:'fixture',display_name:'Jonas Goldstein',created_at:'2026-10-29T12:00:00Z',
-    membership_tier:'free',is_public:true,show_goals_publicly:true};
+    membership_tier:'free',is_public:true,show_goals_publicly:true,...profile};
   const goals = [{id:'one',title:'Go to India',position:1,category:'living',target_date:'2030-01-28',description:'Yoga'}];
-  const html = renderToStaticMarkup(React.createElement(RoundDashboard,{member,goals,comments:[],posts:[]}));
+  const html = renderToStaticMarkup(React.createElement(RoundDashboard,{member,goals:fixtureGoals ?? goals,comments:[],posts:[]}));
   return html.slice(html.indexOf('<main>'));
 }
 const server = http.createServer((req,res)=>{
@@ -56,4 +56,5 @@ const server = http.createServer((req,res)=>{
     ${file.startsWith('/export')?'<script>'+read('webflow/round3/export.js')+'</script>':''}</body></html>`);
 });
 const port = Number(process.argv[2] || 4371);
-server.listen(port,'127.0.0.1',()=>console.log('Home and dashboard previews at http://127.0.0.1:' + port + '/ and /dashboard'));
+module.exports = {dashboard};
+if (require.main === module) server.listen(port,'127.0.0.1',()=>console.log('Home and dashboard previews at http://127.0.0.1:' + port + '/ and /dashboard'));

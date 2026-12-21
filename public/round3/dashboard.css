@@ -73,6 +73,7 @@
 .r-switch i:after{content:"";display:block;background:var(--ink);width:24px;height:24px;border-radius:50%}
 .r-switch[aria-checked=true] i{background:var(--lime)}
 .r-switch[aria-checked=true] i:after{margin-left:auto}
+.r-switch:disabled{opacity:.65;cursor:default}
 .r-info p{margin-top:12px}
 .r-options,.r-collective{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .r-options{margin-block:14px}

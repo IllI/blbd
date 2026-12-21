@@ -125,7 +125,8 @@ function Privacy({ member }: { member: Member }) {
     finally { setBusy(false); }
   }
   return <>{(['is_public','show_goals_publicly'] as const).map(key =>
-    <button key={key} type="button" className="r-switch" role="switch" disabled={busy}
+    <button key={key} type="button" className="r-switch" role="switch"
+      disabled={busy || (key === 'show_goals_publicly' && !prefs.is_public)}
       aria-checked={prefs[key]} onClick={() => change(key)}>
       {key === 'is_public' ? 'Show my profile in the community' : 'Show my goals on my profile'}<i/>
     </button>)}

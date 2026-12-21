@@ -91,3 +91,7 @@
   .r3 .r-footer nav a,.r3 .r-footer nav button{padding-block:12px}
   .r3 .r-footer>*{padding-block:26px}
 }
+@media(max-width:319px){
+  .r3 .r-nav .r-logo{width:60px}
+  .r3 .r-actions .r-pill{padding-inline:10px}
+}

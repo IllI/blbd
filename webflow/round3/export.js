@@ -19,7 +19,7 @@
     return cache.get(key)._id;
   };
   const tagTypes = { h1:'Heading',h2:'Heading',h3:'Heading',p:'Paragraph',div:'Block',
-    a:'Link',br:'LineBreak',li:'ListItem',ul:'List',ol:'List',section:'Section' };
+    br:'LineBreak',li:'ListItem',ul:'List',ol:'List',section:'Section' };
   function convert(el) {
     const _id = uid();
     if (el.nodeType===3) {
@@ -40,11 +40,7 @@
     if (type==='DOM') Object.assign(data,{attributes,slot:'',text:el.childNodes.length===1 && el.firstChild.nodeType===3,xattr:[]});
     if (type==='Block') data.text=el.childNodes.length===1 && el.firstChild.nodeType===3;
     if (type==='List') data.list={type:tag==='ol'?'ordered':'list',unstyled:true};
-    if (type==='Link') {
-      const href = el.getAttribute('href');
-      data.link={mode:'external',href}; data.attr.href=href;
-      data.button=false; data.block=el.children.length>0?'block':''; data.eventIds=[];
-    }
+    // A DOM anchor preserves the literal href in Designer and the published HTML.
     const node = {_id,type,tag,classes,children:[],data:type==='LineBreak'?{sym:{inst:'LineBreak'}}:data};
     nodes.push(node);
     node.children = [...el.childNodes].map(convert).filter(Boolean);

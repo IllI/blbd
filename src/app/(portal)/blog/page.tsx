@@ -4,6 +4,7 @@ import { getPublishedPosts, webflowConfigured } from '@/lib/webflow';
 import { Card, EmptyState } from '@/components/ui/Card';
 import { formatDate } from '@/lib/utils';
 import { SITE_URL } from '@/lib/env';
+import { betaIsIsolated } from '@/lib/admin/environment';
 
 export const metadata: Metadata = { title: 'Blog' };
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = { title: 'Blog' };
  * Webflow; this is the members' reading surface, where comments live.
  */
 export default async function BlogIndexPage() {
-  if (!webflowConfigured()) {
+  if (!webflowConfigured() && !betaIsIsolated()) {
     return (
       <div className="stack-lg">
         <header className="page-header">
@@ -34,14 +35,14 @@ export default async function BlogIndexPage() {
   return (
     <div className="stack-lg">
       <header className="page-header">
-        <h1>Blog</h1>
+        <h1>Journal</h1>
         <p>Writing on living well and dying well — and the conversation around it.</p>
       </header>
 
       {posts.length === 0 ? (
         <Card>
-          <EmptyState title="No published posts yet">
-            Drafts in Webflow stay hidden here until they&apos;re published.
+          <EmptyState title="No articles to show here yet">
+            <a href={SITE_URL + '/blog'}>Visit the public journal</a>
           </EmptyState>
         </Card>
       ) : (

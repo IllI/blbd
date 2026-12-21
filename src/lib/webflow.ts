@@ -1,5 +1,6 @@
 import 'server-only';
 import { requireEnv } from '@/lib/env';
+import { publishedJournal } from './published-content';
 
 /**
  * Read-only Webflow CMS client.
@@ -59,7 +60,7 @@ function toPost(item: RawItem): WebflowPost {
     title: str(f.name) ?? 'Untitled',
     summary: str(f['post-summary']),
     bodyHtml: str(f['post-body']),
-    mainImageUrl: imageUrl(f['main-image']),
+    mainImageUrl: imageUrl(f['featured-image']) ?? imageUrl(f['main-image']),
     thumbnailUrl: imageUrl(f['thumbnail-image']) ?? imageUrl(f['main-image']),
     featured: f.featured === true,
     publishedAt: item.lastPublished ?? item.createdOn ?? null,
@@ -87,6 +88,7 @@ async function wf<T>(path: string): Promise<T> {
  * instead of taking the whole portal down.
  */
 export async function getPublishedPosts(): Promise<WebflowPost[]> {
+  if (!webflowConfigured()) return publishedJournal();
   try {
     const collectionId = requireEnv('WEBFLOW_BLOG_COLLECTION_ID');
     const data = await wf<{ items: RawItem[] }>(
@@ -99,7 +101,7 @@ export async function getPublishedPosts(): Promise<WebflowPost[]> {
       .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
   } catch (error) {
     console.error('[webflow] getPublishedPosts failed', error);
-    return [];
+    return publishedJournal();
   }
 }
 

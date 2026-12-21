@@ -11,8 +11,6 @@ import { displayNameOf, formatDate } from '@/lib/utils';
 import { PAID_TIERS, tierConfig } from '@/lib/tiers';
 import type { Goal, GoalCategory, Profile } from '@/lib/types';
 import type { WebflowPost } from '@/lib/webflow';
-import '../../../public/round3/theme.css';
-import '../../../public/round3/dashboard.css';
 
 type Member = Pick<Profile, 'id' | 'display_name' | 'avatar_url' | 'bio' | 'created_at' |
   'is_public' | 'show_goals_publicly' | 'membership_tier' | 'is_admin'>;
@@ -140,10 +138,6 @@ export function RoundDashboard({ member, goals, posts, comments }: Props) {
   const plan = tierConfig(member.membership_tier);
   const circle = plan.canViewDirectory ? '/community' : '/checkout';
   const journal = posts.length ? '/blog' : SITE_URL + '/blog';
-  const articles = posts.length ? posts : [
-    { title: 'Collaboration with like-minded people', slug: 'breaking-the-stigma-mental-health-awareness', summary: 'Connect with people who share your goals in both life and death.' },
-    { title: 'Connection and Community through events', slug: 'embracing-entrepreneurship-the-rise-of-gen-z-entrepreneurs', summary: 'Meet other members in person and online.' },
-  ];
   const [leaving,setLeaving] = useState(false);
   const [failed,setFailed] = useState(false);
   async function logout() {
@@ -166,7 +160,7 @@ export function RoundDashboard({ member, goals, posts, comments }: Props) {
         <div className="r-actions"><b className="r-tag r-yellow">{plan.name} plan</b>
           <details className="r-account">
             <summary aria-label="Account"><span>{first}</span><Avatar name={name} url={member.avatar_url} size={46}/></summary>
-            <nav className="r-white"><Link href="/profile">Edit profile</Link><a href="/goals">Manage goals</a><a href="/settings">Settings</a>
+            <nav className="r-white"><Link href="/profile">Edit profile</Link><a href="/goals">Manage goals</a><Link href="/checkout">Membership</Link><a href="/settings">Settings</a>
               {member.is_admin && <><a href="/admin">Administration</a><a href="/admin/newsletter">Newsletter</a></>}
               {signOut}</nav>
           </details>
@@ -205,7 +199,8 @@ export function RoundDashboard({ member, goals, posts, comments }: Props) {
         <section className="r-night"><h2>The collective</h2>
           <div className="r-card r-charcoal">
             <h3>From the journal <a className="r-text" href={journal}>Read all</a></h3>
-            {articles.map((post,i) => <a key={post.slug} href={(posts.length ? '/blog/' : SITE_URL + '/blog-posts/') + post.slug} className="r-post">
+            {!posts.length && <p><a className="r-text" href={journal}>Visit the journal on BLBD</a></p>}
+            {posts.map((post,i) => <a key={post.slug} href={'/blog/' + post.slug} className="r-post">
               <Photo index={i}/><div><strong>{post.title}</strong><p>{post.summary}</p></div></a>)}
             <p className="r-comments"><strong>Your comments. </strong>{comments === null ? 'Couldn’t load comments.' : comments.length ?
               comments.map((slug,i) => <a key={i} className="r-text" href={'/blog/' + slug}>{slug} </a>) :
@@ -222,7 +217,7 @@ export function RoundDashboard({ member, goals, posts, comments }: Props) {
         </section>
       </div>
       <footer className="r-footer"><div><a href="/settings">Settings</a><Link href="/profile">Profile</Link><span>© BLBD 2026</span></div>
-        <nav><a href={SITE_URL}>Back to blbd.life</a>{signOut}</nav></footer>
+        <nav><a href={SITE_URL}>Back to BLBD</a>{signOut}</nav></footer>
     </div>
   </main>;
 }

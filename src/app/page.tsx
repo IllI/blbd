@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { betaIsIsolated } from '@/lib/admin/environment';
 import type { Metadata } from 'next';
 import { createClient } from '@/lib/supabase/server';
 import { APP_URL, SITE_URL, SUPABASE_URL } from '@/lib/env';
@@ -24,6 +25,7 @@ export default async function RootPage() {
   } = await supabase.auth.getUser();
 
   if (user) redirect('/dashboard');
+  if (betaIsIsolated()) redirect('https://blbd.webflow.io/');
 
   const checks = [
     { label: 'Supabase', ok: Boolean(SUPABASE_URL), detail: SUPABASE_URL || 'not configured' },

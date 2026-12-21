@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { Profile } from '@/lib/types';
-import { canViewDirectory } from '@/lib/tiers';
+import { canViewDirectory, tierConfig } from '@/lib/tiers';
 import { createClient } from '@/lib/supabase/client';
 import { displayNameOf } from '@/lib/utils';
 import { SITE_URL } from '@/lib/env';
@@ -61,6 +61,41 @@ export function PortalShell({
 
   if (pathname === '/dashboard' && roundDashboard && profile) {
     return <>{children}</>;
+  }
+
+  if (roundDashboard) {
+    const plan = tierConfig(profile?.membership_tier);
+    const links = <>
+      <Link href="/dashboard">Your ten</Link>
+      <Link href="/blog" aria-current={pathname.startsWith('/blog') ? 'page' : undefined}>Journal</Link>
+      <Link href="/community" aria-current={pathname === '/community' ? 'page' : undefined}>Circle</Link>
+    </>;
+    return <div className="member-space" data-area={pathname.split('/')[1]}>
+      <div className="r3 member-top">
+        <header className="r-nav">
+          <nav className="r-links" aria-label="Member portal">{links}</nav>
+          <details className="r-menu" key={pathname}><summary aria-label="Navigation">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/round3/bfdf13170612265f.svg" alt=""/>
+          </summary><nav>{links}<Link href="/goals">Goals</Link><Link href="/checkout">Membership</Link>
+            {profile?.is_admin && <Link href="/admin">Administration</Link>}</nav></details>
+          <a href={SITE_URL} aria-label="BLBD home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="r-logo" src="/round3/3a2fe71a41586977.png" alt="BLBD"/>
+          </a>
+          <div className="r-actions">
+            <Link className="r-pill r-yellow" href="/checkout">{plan.name} plan</Link>
+            <UserMenu key={pathname} name={name} email={email} avatarUrl={profile?.avatar_url}
+              logoutHref={logoutHref} round admin={profile?.is_admin}/>
+          </div>
+        </header>
+      </div>
+      <main className="member-main">{children}</main>
+      <div className="r3 member-bottom"><footer className="r-footer">
+        <div><Link href="/settings">Settings</Link><Link href="/profile">Profile</Link><span>© BLBD 2026</span></div>
+        <nav>{profile?.is_admin && <Link href="/admin">Administration</Link>}<a href={SITE_URL}>Back to BLBD</a></nav>
+      </footer></div>
+    </div>;
   }
 
   return (
@@ -136,11 +171,15 @@ function UserMenu({
   email,
   avatarUrl,
   logoutHref,
+  round = false,
+  admin = false,
 }: {
   name: string;
   email: string;
   avatarUrl?: string | null;
   logoutHref: string;
+  round?: boolean;
+  admin?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
@@ -188,9 +227,10 @@ function UserMenu({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
+        aria-label={round ? 'Account' : undefined}
       >
-        <Avatar name={name} url={avatarUrl} size={30} />
-        {name}
+        <Avatar name={name} url={avatarUrl} size={round ? 42 : 30} />
+        {round ? <span>{name.split(/\s+/)[0]}</span> : name}
       </button>
 
       {open && (
@@ -199,6 +239,11 @@ function UserMenu({
             <strong>{name}</strong>
             <div>{email}</div>
           </div>
+          {round && <><Link href="/dashboard" role="menuitem">Dashboard</Link>
+            <Link href="/goals" role="menuitem">Manage goals</Link>
+            <Link href="/checkout" role="menuitem">Membership</Link>
+            {admin && <><Link href="/admin" role="menuitem">Administration</Link>
+              <Link href="/admin/newsletter" role="menuitem">Newsletter</Link></>}</>}
           <Link href="/profile" role="menuitem">
             Edit profile
           </Link>

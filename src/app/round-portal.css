@@ -1,0 +1,117 @@
+/* Beta-only application of shared Round 3 tokens. Keep transactions and
+   admin tools semantic and usable outside the marketing layout reset. */
+html[data-round="3"] {
+  --color-navy:#111; --color-purple-dark:#1e1e1e; --color-purple:#111;
+  --color-blue:#5645ce; --color-sky:#1fd97f; --color-sky-light:#8b7bff;
+  --color-gold:#ffd23f; --color-coral:#ff6b57; --color-pink:#8b7bff;
+  --color-slate:#45423c; --color-blue-gray:#514e48; --color-muted:#605d55;
+  --color-border:#d8d5cd; --color-bg-light:#f4f1ea;
+  --color-danger:#a52616; --color-danger-bg:#ffe1db; --color-success:#006c3d;
+  --tier-free:#ffd23f; --tier-supporter:#1fd97f; --tier-member:#111; --tier-founding:#8b7bff;
+  --goals-living-bg:#1fd97f; --goals-dying-bg:#111;
+  --goals-living-tint:#e1faeb; --goals-dying-tint:#eeeaff;
+  --goals-living-accent:#086540; --goals-dying-accent:#5141c4;
+  --font-sans:"Bricolage Grotesque",sans-serif;
+  --radius-sm:12px; --radius:20px; --radius-lg:24px;
+  --shadow-sm:none; --shadow-md:0 6px 24px #1111; --shadow-lg:0 8px 36px #1112;
+}
+[data-round] body {font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+[data-round] :is(h1,h2,h3,h4) {font-weight:800;letter-spacing:-.035em;line-height:1.08}
+[data-round] :focus-visible {outline:3px solid #6853e7;outline-offset:3px}
+.member-space {min-height:100svh;display:flex;flex-direction:column}
+.member-top.r3,.member-bottom.r3 {background:var(--split)}
+.member-top .r-links a {padding-block:10px;border-bottom:3px solid transparent}
+.member-top .r-links [aria-current] {border-color:var(--lime)}
+.member-top .r-actions .r-pill {font-size:12px;text-transform:uppercase;letter-spacing:.06em;padding:7px 14px;min-height:30px}
+.member-top .user-menu__trigger {flex-direction:row-reverse;gap:14px;color:var(--paper);background:none;padding:0}
+.member-top .user-menu__trigger>span:last-child {max-width:12vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.member-top .avatar {background:var(--paper);color:var(--ink);font-weight:800}
+.member-top .user-menu__panel {color:var(--ink);width:min(272px,88vw);padding:12px;max-height:75svh;overflow:auto}
+.member-top .user-menu__panel :is(a,button) {padding:12px;border-radius:10px;font-size:16px}
+.member-main {margin:0 auto;width:100%;max-width:1440px;flex:1;padding:clamp(32px,4vw,64px) clamp(20px,4vw,56px) 84px}
+.member-main :is(.stack,.stack-lg,.stack-sm,.grid,.row,.row-between,.field)>* {min-width:0}
+.member-main .page-header {margin-bottom:10px;max-width:840px}
+.member-main .page-header h1,.member-main .post-hero h1 {font-size:clamp(42px,5.2vw,76px);margin:0 0 14px;letter-spacing:-.05em}
+.member-main .page-header p {font-size:clamp(17px,1.35vw,20px)}
+.member-main :is(.grid--auto,.post-list) {grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.member-main :is(.card,.member-card,.post-card,.goal-column,.comment-gate) {border:0;border-radius:24px}
+.member-main .card:not(.card--flush) {padding:clamp(20px,2.22vw,32px)}
+.member-main .card__title :is(h2,h3),.member-main .post-card__title {font-size:clamp(22px,1.8vw,28px)}
+.member-main .post-card__body {padding:24px}
+.member-main .post-card__summary,.member-main .member-card__bio {font-size:16px}
+.member-main .post-hero__image {object-fit:cover;max-height:460px}
+.member-main>article,.member-space:is([data-area=profile],[data-area=settings]) .member-main {max-width:960px}
+.member-main .post-body {font-size:19px}
+.member-main :is(.profile-hero,.upgrade-note,.comment-gate) {background:#fff;border-radius:24px;color:#111}
+.member-main .profile-hero {padding:24px}
+.member-main .avatar {background:var(--tier-supporter);color:#111;font-weight:800}
+[data-round] .badge {background:var(--tier-free);color:#111;padding:6px 12px;border:0;font-weight:800}
+[data-round] .badge--supporter {background:var(--tier-supporter)}
+[data-round] .badge--member {background:#111;color:white}
+[data-round] .badge--founding {background:var(--tier-founding)}
+[data-round] .btn {border-radius:999px;min-height:46px;padding:12px 22px;font-weight:700}
+[data-round] .btn--sm {padding:8px 14px;min-height:36px}
+[data-round] .btn--secondary {border:1px solid #111;color:#111;background:transparent}
+[data-round] .btn:not(:disabled):not(.btn--danger):hover {color:#111;background:#ffd23f;border-color:transparent;text-decoration:none}
+[data-round] :is(.input,.textarea,.select) {border:1px solid #a4a197;background:#fff;font-size:16px;border-radius:12px;min-width:0;max-width:100%}
+[data-round] :is(.input,.textarea,.select):focus {border-color:#111;box-shadow:0 0 0 3px #1fd97f75}
+[data-round] .alert--info {background:#e8e4ff;color:#211849;border-color:#aaa0ed}
+[data-round] .alert--success {background:#dcfbea;color:#064628;border-color:#1fd97f}
+[data-round] .goal-column--living .goal-column__head :is(h2,p) {color:#111}
+[data-round] .goal-column__head h2 {font-size:32px}
+[data-round] .goal-column__body {padding:20px;gap:14px}
+[data-round] .goal-slot {border-radius:16px}
+[data-round] .goal-card__toggle[aria-pressed=true] {background:#1fd97f;color:#111}
+[data-round] .goal-card__index {color:#111;background:#ffd23f}
+.member-space[data-area=checkout] {background:linear-gradient(90deg,#f4f1ea 50%,#111 50%)}
+[data-area=checkout] .member-main {max-width:none;padding:0}
+[data-area=checkout] .member-main>.stack-lg {gap:0}
+[data-area=checkout] .alert {margin:20px auto;max-width:90%}
+.member-plans .r-pricing {padding-top:clamp(32px,4vw,68px)}
+.member-plans .r-pricing h1 {margin-top:14px;font-size:clamp(44px,5.2vw,76px)}
+.member-plans .r-pricing h2 {font-size:22px}
+.member-plans .r-pricing :is(.r-card,.r-pill) {min-width:0}
+.member-plans .r-card[data-selected] {outline:3px solid var(--sun);outline-offset:4px}
+.member-plans .plan-error {grid-column:1/-1;background:var(--coral);border-radius:16px;padding:16px}
+.member-plans .r-pill:disabled {opacity:.7;cursor:wait}
+.member-plans .r-pill[aria-current] {cursor:default;transform:none}
+[data-area=admin] nav[aria-label=Administration] {gap:8px}
+[data-area=admin] nav[aria-label=Administration] a,.member-main .admin-mail-nav button {
+  padding:10px 18px;border-radius:32px;border:1px solid #111;font-weight:600;color:#111;background:none;font-size:16px;
+}
+[data-area=admin] nav[aria-label=Administration] a:is(:hover,[aria-current]),
+.member-main .admin-mail-nav button[aria-pressed=true] {background:#111;color:white;text-decoration:none}
+[data-area=admin] .grid>a.card {background:#1fd97f;font-size:clamp(22px,2.3vw,32px);font-weight:800;letter-spacing:-.025em}
+[data-area=admin] .grid>a.card:nth-child(2) {background:#8b7bff}
+[data-area=admin] .member-main>.stack-lg>section {background:white;border-radius:22px;padding:24px}
+.member-main .admin-draft-picker button[aria-pressed=true] {border-color:#111;background:#ffd23f;box-shadow:none}
+.member-main .admin-send-blocker {background:#fff1bc;border-color:#f1cc42;color:#111}
+.member-main .admin-send-blocker a {color:#111}
+[data-round] :is(.auth-shell,.status-page) {background:linear-gradient(90deg,#f4f1ea 50%,#111 50%);align-content:center}
+[data-round] :is(.auth-card,.status-page__inner) {background:#fff;border:0;border-radius:24px;padding:clamp(22px,4vw,44px);width:min(100%,500px)}
+[data-round] .auth-brand__mark {display:none}
+[data-round] :is(.auth-brand,.status-page__inner)::before {display:block;content:"";width:72px;height:72px;margin:0 auto 20px;background:url("/round3/3a2fe71a41586977.png") center/contain no-repeat}
+[data-round] .auth-brand__name {font-size:18px;color:#111;font-weight:800;letter-spacing:-.03em}
+[data-round] .auth-card h1 {font-size:36px!important}
+[data-round] .auth-back a {display:inline-block;padding:10px 20px;border-radius:100px;background:#1fd97f;color:#111;font-weight:700}
+[data-round] :is(.auth-footer,.status-page,.comment-gate) a:not(.btn) {text-decoration:underline}
+@media(max-width:991px){
+  .member-top .r-actions {gap:12px}
+  .member-main .row-between {flex-wrap:wrap}
+  .member-main .row:not(.goal-card) {flex-wrap:wrap}
+}
+@media(max-width:767px){
+  .member-top .user-menu__trigger>span:last-child,.member-top .r-actions .r-pill {display:none}
+  .member-main {padding-bottom:56px}
+  .member-main .grid,.member-main .goals-board,.member-main .post-list {grid-template-columns:minmax(0,1fr)}
+  .member-main .goal-card {flex-wrap:wrap}
+  .member-main .goal-card__actions {flex-direction:row;margin-left:auto}
+  .member-main .goal-column__body {padding:14px}
+  .member-main :is(.profile-hero,.profile-hero__name,.avatar-upload) {flex-wrap:wrap}
+  [data-area=admin] nav[aria-label=Administration] a {font-size:14px;padding:9px 12px}
+  [data-area=admin] .member-main>.stack-lg>section {padding:18px}
+  .member-space[data-area=checkout] {background:#f4f1ea}
+  .member-plans .r-pricing .r-card {padding:22px}
+  .member-plans .r-pricing .r-price {align-self:start}
+  [data-round] :is(.auth-shell,.status-page) {background:#f4f1ea}
+}

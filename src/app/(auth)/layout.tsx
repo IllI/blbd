@@ -14,7 +14,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
         {children}
       </div>
       <p className="auth-back">
-        <Link href={SITE_URL}>← Back to blbd.life</Link>
+        <Link href={SITE_URL}>← Back to BLBD</Link>
       </p>
     </div>
   );

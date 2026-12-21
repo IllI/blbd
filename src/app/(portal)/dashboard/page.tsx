@@ -9,7 +9,7 @@ import { displayNameOf, formatRelative } from '@/lib/utils';
 import { SITE_URL } from '@/lib/env';
 import type { BlogComment, Goal, Profile } from '@/lib/types';
 import { betaIsIsolated } from '@/lib/admin/environment';
-import { getPublishedPosts, webflowConfigured } from '@/lib/webflow';
+import { getPublishedPosts } from '@/lib/webflow';
 import { RoundDashboard } from '@/components/round3/RoundDashboard';
 
 export const metadata: Metadata = { title: 'Dashboard' };
@@ -36,7 +36,7 @@ export default async function DashboardPage() {
   const slots = goalSlots(tier);
 
   if (betaIsIsolated() && typedProfile) {
-    const posts = webflowConfigured() ? await getPublishedPosts() : [];
+    const posts = await getPublishedPosts();
     const { id, display_name, avatar_url, bio, created_at, is_public,
       show_goals_publicly, membership_tier, is_admin } = typedProfile;
     return <RoundDashboard

@@ -5,11 +5,16 @@ import type { MembershipTier } from '@/lib/types';
 import { TIER_ORDER, TIERS, tierRank } from '@/lib/tiers';
 import { Button } from '@/components/ui/Button';
 import { Alert } from '@/components/ui/Alert';
+import type { PlanCopy } from '@/lib/published-content';
 
 export function TierPicker({
   currentTier,
   preselected,
+  round = false,
+  copy,
 }: {
+  round?: boolean;
+  copy?: PlanCopy | null;
   currentTier: MembershipTier;
   preselected: MembershipTier | null;
 }) {
@@ -40,6 +45,34 @@ export function TierPicker({
       setError('Network error. Please try again.');
       setPending(null);
     }
+  }
+
+  if (round) {
+    const colors = {free:'r-white', supporter:'r-green', member:'r-charcoal', founding:'r-purple'};
+    return <div className="r3 member-plans"><section className="r-pricing">
+      <div><div className="r-label">Membership</div>
+        <h1>{copy?.heading || 'Pick what fits.'}</h1>
+        <p>{copy?.intro || 'BLBD runs on member support. Change or cancel any time in settings.'}</p>
+      </div>
+      <div className="r-note">Payments are handled by Stripe.<br/> BLBD never sees your card details.</div>
+      {error && <div className="plan-error" role="alert">{error}</div>}
+      <div className="r-cards">{TIER_ORDER.map(id => {
+        const tier = TIERS[id];
+        const current = currentTier === id;
+        const selected = id === preselected && !current;
+        return <article key={id} className={'r-card ' + colors[id]} data-selected={selected || undefined}>
+          <div><h2>{tier.name}</h2><p>{copy?.taglines[id] || tier.tagline}</p></div>
+          <div className="r-price">${tier.price}{tier.price > 0 && <small>/mo</small>}</div>
+          <ul>{tier.perks.map(perk => <li key={perk}>{perk}</li>)}</ul>
+          {current ? <span className="r-pill r-outline" aria-current="true">Current plan</span> :
+            id === 'free' ? <a href="/settings" className="r-pill r-outline">Manage in settings</a> :
+            <button type="button" className={'r-pill ' + (id === 'member' ? 'r-paper' : 'r-night')}
+              disabled={pending !== null} aria-busy={pending === id} onClick={() => startCheckout(id)}>
+              {pending === id ? 'Opening checkout…' : (tierRank(id) < tierRank(currentTier) ? 'Switch to ' : 'Choose ') + tier.name}
+            </button>}
+        </article>;
+      })}</div>
+    </section></div>;
   }
 
   return (

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getPostBySlug } from '@/lib/webflow';
+import { articleParagraphs } from '@/lib/published-content';
+import { betaIsIsolated } from '@/lib/admin/environment';
 import { getSessionProfile } from '@/lib/supabase/server';
 import { PostComments } from '@/components/comments/PostComments';
 import { formatDate } from '@/lib/utils';
@@ -23,6 +25,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
   const { user, profile } = await getSessionProfile();
   const typed = profile as Profile | null;
+  const paragraphs = !post.bodyHtml && betaIsIsolated() ? await articleParagraphs(post.slug) : [];
 
   return (
     <article className="stack-lg">
@@ -44,6 +47,11 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         // Trusted source: this HTML is authored by BLBD staff in the Webflow
         // Designer and fetched over an authenticated API — not user input.
         <div className="post-body" dangerouslySetInnerHTML={{ __html: post.bodyHtml }} />
+      ) : betaIsIsolated() ? (
+        <div className="post-body">
+          {paragraphs.map(({heading,value},i) => heading ? <h2 key={i}>{value}</h2> : <p key={i}>{value}</p>)}
+          <a href={'https://blbd.webflow.io/blog-posts/' + post.slug}>View the original article</a>
+        </div>
       ) : (
         <p className="muted">This post has no body content yet.</p>
       )}

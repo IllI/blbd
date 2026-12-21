@@ -1,6 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
+import '../../public/round3/theme.css';
+import '../../public/round3/home.css';
+import '../../public/round3/dashboard.css';
+import './round-portal.css';
+import { betaIsIsolated } from '@/lib/admin/environment';
 
 const inter = Inter({
   variable: '--font-inter',
@@ -20,14 +25,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#28264d',
+  themeColor: betaIsIsolated() ? '#f4f1ea' : '#28264d',
   width: 'device-width',
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={inter.variable} data-round={betaIsIsolated() ? '3' : undefined}>
       <body>{children}</body>
     </html>
   );

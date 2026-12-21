@@ -45,7 +45,7 @@ export default async function NewsletterConfirmedPage({
         <p className="muted">{message.body}</p>
         <div>
           <Link className="btn" href={SITE_URL}>
-            Back to blbd.life
+            Back to BLBD
           </Link>
         </div>
       </div>

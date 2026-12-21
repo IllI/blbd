@@ -11,13 +11,15 @@ import { displayNameOf, formatDate } from '@/lib/utils';
 import { PAID_TIERS, tierConfig } from '@/lib/tiers';
 import type { Goal, GoalCategory, Profile } from '@/lib/types';
 import type { WebflowPost } from '@/lib/webflow';
+import type { PlanCopy } from '@/lib/published-content';
 
 type Member = Pick<Profile, 'id' | 'display_name' | 'avatar_url' | 'bio' | 'created_at' |
   'is_public' | 'show_goals_publicly' | 'membership_tier' | 'is_admin'>;
 type Props = {
   member: Member;
   goals: Goal[] | null;
-  posts: Pick<WebflowPost, 'title' | 'slug' | 'summary'>[];
+  posts: Pick<WebflowPost, 'title' | 'slug' | 'summary' | 'thumbnailUrl'>[];
+  taglines?: PlanCopy['taglines'];
   comments: string[] | null;
 };
 const images = [
@@ -132,7 +134,7 @@ function Privacy({ member }: { member: Member }) {
   </>;
 }
 
-export function RoundDashboard({ member, goals, posts, comments }: Props) {
+export function RoundDashboard({ member, goals, posts, comments, taglines }: Props) {
   const name = displayNameOf(member);
   const first = name.split(/\s+/)[0];
   const plan = tierConfig(member.membership_tier);
@@ -190,7 +192,7 @@ export function RoundDashboard({ member, goals, posts, comments }: Props) {
             <div className="r-options">{PAID_TIERS.map((tier,i) => {
               const option = tierConfig(tier);
               return <a key={tier} href={'/checkout?tier=' + tier} className={colors[i]}>
-                <strong>{option.name}</strong><b>${option.price}<small>/mo</small></b><span>{option.tagline}</span>
+                <strong>{option.name}</strong><b>${option.price}<small>/mo</small></b><span>{taglines?.[tier] || option.tagline}</span>
               </a>;
             })}</div>
             <small>Change or cancel any time. Payments are handled by Stripe.</small>
@@ -201,7 +203,8 @@ export function RoundDashboard({ member, goals, posts, comments }: Props) {
             <h3>From the journal <a className="r-text" href={journal}>Read all</a></h3>
             {!posts.length && <p><a className="r-text" href={journal}>Visit the journal on BLBD</a></p>}
             {posts.map((post,i) => <a key={post.slug} href={'/blog/' + post.slug} className="r-post">
-              <Photo index={i}/><div><strong>{post.title}</strong><p>{post.summary}</p></div></a>)}
+              {post.thumbnailUrl ? <picture><img src={post.thumbnailUrl} alt=""/></picture> : <Photo index={i}/>}
+              <div><strong>{post.title}</strong><p>{post.summary}</p></div></a>)}
             <p className="r-comments"><strong>Your comments. </strong>{comments === null ? 'Couldn’t load comments.' : comments.length ?
               comments.map((slug,i) => <a key={i} className="r-text" href={'/blog/' + slug}>{slug} </a>) :
               'None yet. Join a conversation on the blog and it will show up here.'}</p>

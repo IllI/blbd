@@ -6,7 +6,7 @@ import { formatDate } from '@/lib/utils';
 import { SITE_URL } from '@/lib/env';
 import { betaIsIsolated } from '@/lib/admin/environment';
 
-export const metadata: Metadata = { title: 'Blog' };
+export const metadata: Metadata = { title: 'Journal' };
 
 /**
  * The blog index, sourced live from the Webflow CMS. Authoring stays in

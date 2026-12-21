@@ -14,8 +14,7 @@ export default async function ProfilePage() {
   if (!profile) {
     return (
       <Alert tone="error">
-        We couldn&apos;t find your profile row. This usually means the{' '}
-        <code>on_auth_user_created</code> trigger didn&apos;t run — check the Supabase SQL migration.
+        We couldn&apos;t load your profile. Refresh the page or try signing in again.
       </Alert>
     );
   }

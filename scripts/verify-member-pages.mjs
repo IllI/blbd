@@ -38,6 +38,7 @@ if(process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
     assert.ok(d.querySelector('.member-top .r-logo'));
     assert.equal(d.querySelectorAll('.portal-nav').length,0);
     assert.ok(d.querySelector('a[href="/admin"]'));
+    if (route.startsWith('admin')) assert.equal(d.querySelector('nav[aria-label="Administration"] [aria-current]')?.getAttribute('href'),'/'+route);
     if(route==='checkout') {
       assert.equal(d.querySelectorAll('.r-pricing article').length,4);
       assert.equal(d.querySelector('.r-pricing [data-selected] h2').textContent,'Supporter');

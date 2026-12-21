@@ -5,7 +5,7 @@ import { OAuthButtons } from '@/components/auth/OAuthButtons';
 import { safeNext } from '@/lib/redirects';
 import { socialReadinessForUI } from '@/lib/social-auth';
 
-export const metadata: Metadata = { title: 'Join BLBD' };
+export const metadata: Metadata = { title: 'Join' };
 
 export default async function SignupPage({
   searchParams,

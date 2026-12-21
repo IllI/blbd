@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { AdminNav } from '@/components/admin/AdminNav';
 import { notFound, redirect } from 'next/navigation';
 import { requireAdmin, AdminError } from '@/lib/admin/auth';
 export const dynamic = 'force-dynamic';
@@ -9,7 +9,5 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     if (error instanceof AdminError) notFound();
     throw error;
   }
-  return <div className="stack-lg"><nav className="row wrap" aria-label="Administration">
-    <Link href="/admin">Overview</Link><Link href="/admin/accounts">Accounts & permissions</Link><Link href="/admin/newsletter">Updates & audiences</Link>
-  </nav>{children}</div>;
+  return <div className="stack-lg"><AdminNav/>{children}</div>;
 }

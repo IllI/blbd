@@ -14,6 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+  ...(betaIsIsolated() && { icons: {icon:'/round3/3a2fe71a41586977.png',apple:'/round3/3a2fe71a41586977.png'} }),
   title: {
     default: 'BLBD Member Portal',
     template: '%s · BLBD',

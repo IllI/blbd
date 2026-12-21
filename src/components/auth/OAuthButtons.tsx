@@ -23,7 +23,7 @@ export function OAuthButtons({ next, betaProviders }: { next?: string; betaProvi
   const [pending, setPending] = useState<Provider | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const providers: Provider[] = betaProviders ? ['google', 'yahoo'] : [
+  const providers: Provider[] = betaProviders ? (['google', 'yahoo'] as const).filter(id => betaProviders[id]) : [
     ...(GOOGLE_OAUTH_ENABLED ? (['google'] as const) : []),
     ...(FACEBOOK_OAUTH_ENABLED ? (['facebook'] as const) : []),
   ];
@@ -76,9 +76,6 @@ export function OAuthButtons({ next, betaProviders }: { next?: string; betaProvi
           </Button>
         ))}
       </div>
-      {betaProviders && (!betaProviders.google || !betaProviders.yahoo) && <p className="small muted" role="status">
-        {[!betaProviders.google && 'Google', !betaProviders.yahoo && 'Yahoo'].filter(Boolean).join(' and ')} sign-in still needs beta provider setup. You can still use email and password.
-      </p>}
       {error && <p className="field__error">{error}</p>}
     </>
   );

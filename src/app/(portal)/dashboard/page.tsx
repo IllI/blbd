@@ -10,6 +10,7 @@ import { SITE_URL } from '@/lib/env';
 import type { BlogComment, Goal, Profile } from '@/lib/types';
 import { betaIsIsolated } from '@/lib/admin/environment';
 import { getPublishedPosts } from '@/lib/webflow';
+import { publishedPlans } from '@/lib/published-content';
 import { RoundDashboard } from '@/components/round3/RoundDashboard';
 
 export const metadata: Metadata = { title: 'Dashboard' };
@@ -36,7 +37,7 @@ export default async function DashboardPage() {
   const slots = goalSlots(tier);
 
   if (betaIsIsolated() && typedProfile) {
-    const posts = await getPublishedPosts();
+    const [posts, plans] = await Promise.all([getPublishedPosts(), publishedPlans()]);
     const { id, display_name, avatar_url, bio, created_at, is_public,
       show_goals_publicly, membership_tier, is_admin } = typedProfile;
     return <RoundDashboard
@@ -44,7 +45,8 @@ export default async function DashboardPage() {
         show_goals_publicly, membership_tier, is_admin }}
       goals={goalError ? null : allGoals}
       comments={commentError ? null : (comments as BlogComment[]).map(({ post_slug }) => post_slug)}
-      posts={posts.slice(0, 2).map(({ title, slug, summary }) => ({ title, slug, summary }))}
+      taglines={plans?.taglines}
+      posts={posts.slice(0, 2).map(({ title, slug, summary, thumbnailUrl }) => ({ title, slug, summary, thumbnailUrl }))}
     />;
   }
 

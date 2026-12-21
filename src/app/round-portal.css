@@ -45,6 +45,11 @@ html[data-round="3"] {
 .member-main :is(.profile-hero,.upgrade-note,.comment-gate) {background:#fff;border-radius:24px;color:#111}
 .member-main .profile-hero {padding:24px}
 .member-main .avatar {background:var(--tier-supporter);color:#111;font-weight:800}
+.member-space[data-area=profile] form.stack-lg {background:#fff;border-radius:24px;padding:clamp(18px,3vw,38px)}
+.member-space[data-area=profile] .checkbox input {accent-color:#087448;width:19px;height:19px}
+.member-main .upgrade-note a {text-decoration:underline}
+.member-main .goal-slot:disabled {opacity:1;background:#f4f1ea;color:#605d55}
+.member-main .goal-slot:disabled>span:last-child {width:16px;height:16px;background:url("/round3/84e1ed20d20130a1.svg") center/contain no-repeat;font-size:0}
 [data-round] .badge {background:var(--tier-free);color:#111;padding:6px 12px;border:0;font-weight:800}
 [data-round] .badge--supporter {background:var(--tier-supporter)}
 [data-round] .badge--member {background:#111;color:white}
@@ -92,6 +97,7 @@ html[data-round="3"] {
 [data-round] .auth-brand__mark {display:none}
 [data-round] :is(.auth-brand,.status-page__inner)::before {display:block;content:"";width:72px;height:72px;margin:0 auto 20px;background:url("/round3/3a2fe71a41586977.png") center/contain no-repeat}
 [data-round] .auth-brand__name {font-size:18px;color:#111;font-weight:800;letter-spacing:-.03em}
+[data-round] .auth-card .btn:not(.btn--secondary) {color:#111;background:#1fd97f}
 [data-round] .auth-card h1 {font-size:36px!important}
 [data-round] .auth-back a {display:inline-block;padding:10px 20px;border-radius:100px;background:#1fd97f;color:#111;font-weight:700}
 [data-round] :is(.auth-footer,.status-page,.comment-gate) a:not(.btn) {text-decoration:underline}

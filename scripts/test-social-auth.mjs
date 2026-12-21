@@ -128,8 +128,10 @@ vm.runInNewContext(componentCode, { exports: componentExports, require: name => 
   '@/components/ui/Button': { Button: ({ children, disabled }) => React.createElement('button', { disabled }, children) },
 }[name]) });
 const betaUi = renderToStaticMarkup(React.createElement(componentExports.OAuthButtons, { betaProviders: { google: false, yahoo: false } }));
-assert.ok(betaUi.includes('Continue with Google') && betaUi.includes('Continue with Yahoo'));
-assert.equal((betaUi.match(/disabled=/g) ?? []).length, 2);
-assert.ok(betaUi.includes('beta provider setup'));
+assert.equal(betaUi, '');
+const googleUi = renderToStaticMarkup(React.createElement(componentExports.OAuthButtons, { betaProviders: { google: true, yahoo: false } }));
+assert.ok(googleUi.includes('Continue with Google') && !googleUi.includes('Continue with Yahoo'));
+const bothUi = renderToStaticMarkup(React.createElement(componentExports.OAuthButtons, { betaProviders: { google: true, yahoo: true } }));
+assert.ok(bothUi.includes('Continue with Google') && bothUi.includes('Continue with Yahoo'));
 assert.equal(renderToStaticMarkup(React.createElement(componentExports.OAuthButtons)), '');
 console.log('Social auth checks passed: beta isolation, Google/Yahoo mapping, readiness, PKCE callback/host, safe next, rate limit, native theme, consent and password form preservation');

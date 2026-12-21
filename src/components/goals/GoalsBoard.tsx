@@ -12,16 +12,30 @@ interface EditorState {
   category: GoalCategory;
   position: number;
   goal: Goal | null;
+  suggestion?: string;
 }
+
+export type BoardControls = {
+  goals: Goal[];
+  slots: number;
+  add: (category: GoalCategory, position: number, suggestion?: string) => void;
+  edit: (goal: Goal) => void;
+  toggle: (goal: Goal) => void;
+  move: (goal: Goal, direction: -1 | 1) => void;
+  drag: (id: string | null) => void;
+  drop: (goal: Goal) => void;
+};
 
 export function GoalsBoard({
   userId,
   tier,
   initialGoals,
+  children,
 }: {
   userId: string;
   tier: MembershipTier;
   initialGoals: Goal[];
+  children?: (controls: BoardControls) => React.ReactNode;
 }) {
   const supabase = useMemo(() => createClient(), []);
   const [goals, setGoals] = useState<Goal[]>(initialGoals);
@@ -173,10 +187,21 @@ export function GoalsBoard({
   }
 
   return (
-    <div className="stack">
+    <div className={children ? undefined : "stack"}>
       {boardError && <Alert tone="error">{boardError}</Alert>}
 
-      <div className="goals-board">
+      {children ? children({
+        goals, slots: unlockedSlots, toggle: toggleGoal, move: moveGoal,
+        drag: setDraggingId, drop: dropOnGoal,
+        add(category, position, suggestion) {
+          setEditorError(null);
+          setEditor({ category, position, goal: null, suggestion });
+        },
+        edit(goal) {
+          setEditorError(null);
+          setEditor({ category: goal.category, position: goal.position, goal });
+        },
+      }) : <div className="goals-board">
         {(['living', 'dying'] as GoalCategory[]).map((category) => (
           <GoalColumn
             key={category}
@@ -205,9 +230,10 @@ export function GoalsBoard({
             onDropOnGoal={dropOnGoal}
           />
         ))}
-      </div>
+      </div>}
 
       <GoalEditor
+        suggestion={editor?.suggestion}
         open={editor !== null}
         category={editor?.category ?? 'living'}
         position={editor?.position ?? 1}

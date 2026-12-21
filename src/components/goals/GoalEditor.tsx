@@ -18,6 +18,7 @@ interface GoalEditorProps {
   category: GoalCategory;
   position: number;
   goal: Goal | null;
+  suggestion?: string;
   saving: boolean;
   error: string | null;
   onSave: (draft: GoalDraft) => void;
@@ -34,6 +35,7 @@ export function GoalEditor({
   category,
   position,
   goal,
+  suggestion,
   saving,
   error,
   onSave,
@@ -46,10 +48,10 @@ export function GoalEditor({
   // Re-seed the form whenever the modal opens on a different slot.
   useEffect(() => {
     if (!open) return;
-    setTitle(goal?.title ?? '');
+    setTitle(goal?.title ?? suggestion ?? '');
     setDescription(goal?.description ?? '');
     setTargetDate(goal?.target_date ?? '');
-  }, [open, goal]);
+  }, [open, goal, suggestion]);
 
   function submit(event: React.FormEvent) {
     event.preventDefault();

@@ -5,6 +5,14 @@ import { SITE_URL } from '@/lib/env';
 export const metadata: Metadata = { title: 'Newsletter' };
 
 const MESSAGES: Record<string, { heading: string; body: string }> = {
+  pending: {
+    heading: 'Check your inbox',
+    body: 'If your address needs confirmation, follow the link in your email to finish signing up.',
+  },
+  retry: {
+    heading: 'Couldn’t sign you up',
+    body: 'Check your email address and try again in a moment.',
+  },
   ok: {
     heading: "You're on the list",
     body: 'Thanks for confirming. Look out for the next letter.',

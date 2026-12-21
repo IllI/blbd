@@ -13,6 +13,7 @@ export default async function PortalLayout({ children }: { children: React.React
 
   return (
     <PortalShell profile={profile as Profile | null} email={user.email ?? ''}
+      roundDashboard={betaIsIsolated()}
       logoutHref={betaIsIsolated() ? 'https://blbd.webflow.io/log-in' : '/login'}>
       {children}
     </PortalShell>

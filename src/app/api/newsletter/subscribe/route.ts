@@ -5,6 +5,7 @@ import { isValidEmail } from '@/lib/utils';
 import { clientIp, rateLimit } from '@/lib/rate-limit';
 import { APP_URL } from '@/lib/env';
 import { corsHeaders, preflight } from '@/lib/cors';
+import { betaIsIsolated } from '@/lib/admin/environment';
 
 export const runtime = 'nodejs';
 
@@ -15,7 +16,16 @@ export async function OPTIONS(request: Request) {
 
 /** Wraps a JSON body with the caller-specific CORS headers. */
 function json(request: Request, body: unknown, status = 200) {
+  if (betaForm(request)) {
+    const target = status === 200 ? '/newsletter/confirmed?status=pending' : '/newsletter/confirmed?status=retry';
+    return NextResponse.redirect(new URL(target, APP_URL), 303);
+  }
   return NextResponse.json(body, { status, headers: corsHeaders(request) });
+}
+
+function betaForm(request: Request) {
+  return betaIsIsolated() && request.headers.get('origin') === 'https://blbd.webflow.io' &&
+    request.headers.get('content-type')?.split(';')[0] === 'application/x-www-form-urlencoded';
 }
 
 export async function POST(request: Request) {
@@ -25,7 +35,11 @@ export async function POST(request: Request) {
 
   let email: unknown;
   try {
-    ({ email } = await request.json());
+    if (betaForm(request)) {
+      email = (await request.formData()).get('email');
+    } else {
+      ({ email } = await request.json());
+    }
   } catch {
     return json(request, { success: false, error: 'Invalid request.' }, 400);
   }
@@ -74,7 +88,7 @@ export async function POST(request: Request) {
 
     const confirmUrl = `${APP_URL}/api/newsletter/confirm?token=${encodeURIComponent(token)}`;
 
-    await getResend().emails.send({
+    const { error: deliveryError } = await getResend().emails.send({
       from: fromAddress(),
       to: normalized,
       subject: 'Confirm your BLBD subscription',
@@ -89,6 +103,7 @@ export async function POST(request: Request) {
       ),
     });
 
+    if (deliveryError) throw deliveryError;
     return json(request, { success: true });
   } catch (error) {
     console.error('[newsletter/subscribe]', error);

@@ -8,6 +8,9 @@ import { goalSlots, tierConfig } from '@/lib/tiers';
 import { displayNameOf, formatRelative } from '@/lib/utils';
 import { SITE_URL } from '@/lib/env';
 import type { BlogComment, Goal, Profile } from '@/lib/types';
+import { betaIsIsolated } from '@/lib/admin/environment';
+import { getPublishedPosts, webflowConfigured } from '@/lib/webflow';
+import { RoundDashboard } from '@/components/round3/RoundDashboard';
 
 export const metadata: Metadata = { title: 'Dashboard' };
 
@@ -17,7 +20,7 @@ export default async function DashboardPage() {
 
   const supabase = await createClient();
 
-  const [{ data: goals }, { data: comments }] = await Promise.all([
+  const [{ data: goals, error: goalError }, { data: comments, error: commentError }] = await Promise.all([
     supabase.from('goals').select('*').eq('user_id', user.id).order('position'),
     supabase
       .from('blog_comments')
@@ -31,6 +34,19 @@ export default async function DashboardPage() {
   const allGoals = (goals ?? []) as Goal[];
   const tier = typedProfile?.membership_tier ?? 'free';
   const slots = goalSlots(tier);
+
+  if (betaIsIsolated() && typedProfile) {
+    const posts = webflowConfigured() ? await getPublishedPosts() : [];
+    const { id, display_name, avatar_url, bio, created_at, is_public,
+      show_goals_publicly, membership_tier, is_admin } = typedProfile;
+    return <RoundDashboard
+      member={{ id, display_name, avatar_url, bio, created_at, is_public,
+        show_goals_publicly, membership_tier, is_admin }}
+      goals={goalError ? null : allGoals}
+      comments={commentError ? null : (comments as BlogComment[]).map(({ post_slug }) => post_slug)}
+      posts={posts.slice(0, 2).map(({ title, slug, summary }) => ({ title, slug, summary }))}
+    />;
+  }
 
   const living = allGoals.filter((goal) => goal.category === 'living');
   const dying = allGoals.filter((goal) => goal.category === 'dying');

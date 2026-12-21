@@ -23,11 +23,13 @@ export function PortalShell({
   profile,
   email,
   children,
+  roundDashboard = false,
   logoutHref = '/login',
 }: {
   profile: Profile | null;
   email: string;
   children: React.ReactNode;
+  roundDashboard?: boolean;
   logoutHref?: string;
 }) {
   const pathname = usePathname();
@@ -55,6 +57,10 @@ export function PortalShell({
   if (profile?.is_admin) {
     items.push({ href: '/admin', label: 'Administration', icon: '⚙' });
     items.push({ href: '/admin/newsletter', label: 'Newsletter', icon: '✉' });
+  }
+
+  if (pathname === '/dashboard' && roundDashboard && profile) {
+    return <>{children}</>;
   }
 
   return (
